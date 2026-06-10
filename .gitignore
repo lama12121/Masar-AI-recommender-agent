@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.env
+venv/
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+
+# embeddings / vector DB (لو محلي)
+*.index
+*.faiss
+chroma_db/
