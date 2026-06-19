@@ -102,22 +102,8 @@ first_names = [
     "هند"
 ]
 
-last_names = [
-    "الشهري",
-    "الغامدي",
-    "العتيبي",
-    "الحربي",
-    "الزهراني",
-    "السبيعي",
-    "القحطاني",
-    "المالكي",
-    "الثقفي",
-    "الجهني"
-]
-
-
 def generate_name():
-    return f"{random.choice(first_names)} {random.choice(last_names)}"
+    return f"{random.choice(first_names)}}"
 
 
 # =====================
