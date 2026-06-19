@@ -2,51 +2,39 @@ import faiss
 import pickle
 import numpy as np
 
-INDEX_PATH = "app/data/faiss_index.bin"
-MAPPING_PATH = "app/data/event_mapping.pkl"
 
+class FAISSEngine:
+    def __init__(self, dim: int):
+        self.index = faiss.IndexFlatIP(dim)
+        self.items = []  # event metadata
 
-def save_index(index):
-    faiss.write_index(index, INDEX_PATH)
+    def add(self, embeddings: np.ndarray, items: list):
+        self.index.add(embeddings.astype("float32"))
+        self.items.extend(items)
 
+    def search(self, query_embedding: np.ndarray, k=10):
+        query = query_embedding.astype("float32").reshape(1, -1)
 
-def load_index():
-    return faiss.read_index(INDEX_PATH)
+        scores, indices = self.index.search(query, k)
 
+        results = []
+        for score, idx in zip(scores[0], indices[0]):
+            if idx != -1:
+                results.append({
+                    "item": self.items[idx],
+                    "score": float(score)
+                })
 
-def save_mapping(mapping):
-    with open(MAPPING_PATH, "wb") as f:
-        pickle.dump(mapping, f)
+        return results
 
+    def save(self, path="faiss.index"):
+        faiss.write_index(self.index, path)
 
-def load_mapping():
-    with open(MAPPING_PATH, "rb") as f:
-        return pickle.load(f)
+        with open("items.pkl", "wb") as f:
+            pickle.dump(self.items, f)
 
+    def load(self, path="faiss.index"):
+        self.index = faiss.read_index(path)
 
-def create_faiss_index(embeddings):
-
-    embeddings = embeddings.astype("float32")
-
-    dimension = embeddings.shape[1]
-
-    index = faiss.IndexFlatIP(dimension)
-
-    faiss.normalize_L2(embeddings)
-
-    index.add(embeddings)
-
-    save_index(index)
-
-    return index
-
-
-def search(index, query_embedding, k=10):
-
-    query_embedding = query_embedding.reshape(1, -1).astype("float32")
-
-    faiss.normalize_L2(query_embedding)
-
-    scores, indices = index.search(query_embedding, k)
-
-    return scores[0], indices[0]
+        with open("items.pkl", "rb") as f:
+            self.items = pickle.load(f)

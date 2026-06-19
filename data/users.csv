@@ -1,4 +1,4 @@
-user_id,name,city,hobby,district_id,lat,lng
+user_id,name,city,interests,district_id,lat,lng
 0,سارة الغامدي,Riyadh,Education,Riyadh_D2,24.731023192819006,46.71270403426008
 1,خالد الحربي,Dammam,Design,Dammam_D4,26.459908762487636,50.11457931282788
 2,سارة السبيعي,Dammam,Music,Dammam_D6,26.44374338781006,50.08154027616874

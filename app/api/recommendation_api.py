@@ -1,5 +1,5 @@
 from fastapi import APIRouter
-
+from app.ml.engine import engine
 from app.ml.recommendation_engine import (
     get_recommendations
 )
